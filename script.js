@@ -87,6 +87,26 @@
     if (r) r.checked = true;
   }));
 
+  /* ---------- contact form (AJAX with friendly fallback) ---------- */
+  const form = $('form[name=contact]');
+  if (form) form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('button[type=submit]', form);
+    const label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error(res.status);
+      location.href = '/thanks.html';
+    } catch (err) {
+      btn.disabled = false; btn.innerHTML = label;
+      let note = $('.form__note', form);
+      if (!note) { note = document.createElement('p'); note.className = 'form__note'; form.appendChild(note); }
+      note.innerHTML = 'Bob would love to hear from you directly — please call or text <a href="tel:+12484313612">248-431-3612</a>.';
+    }
+  });
+
   /* ---------- scroll-driven effects ---------- */
   const bar = $('.progress i');
   const heroBg = $('.hero__bg');
