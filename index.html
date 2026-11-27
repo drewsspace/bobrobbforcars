@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bob Robb — Independent Automotive Advisor · BobRobb4Cars</title>
   <meta name="description" content="Forty-eight years of relationships in the car business, devoted to serving you. Bob Robb finds your next car across most brands, protects your lease-end equity, and sells the car you have outgrown.">
-  <meta name="theme-color" content="#F5F5F3">
+  <meta name="theme-color" content="#0E0F11">
   <meta property="og:title" content="Bob Robb — Your next car, personally handled.">
   <meta property="og:description" content="48 years of relationships in the car business, devoted to serving you across most brands.">
-  <meta property="og:image" content="assets/bob-robb-bw.jpg">
+  <meta property="og:image" content="assets/hero-trails.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,33 +54,23 @@
   <main id="top">
 
     <!-- HERO -->
-    <section class="hero" data-theme="light">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="hand hero__hi"><span>Hi, I’m Bob Robb.</span></p>
-          <p class="kicker hero__kicker"><span class="line"></span>Independent automotive advisor</p>
-          <h1 class="hero__title">
-            <span class="mask"><span>Your next car,</span></span>
-            <span class="mask red"><span><em>personally handled.</em>
-              <svg class="hero__swash" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 28 C 120 10, 260 8, 380 18 S 540 30, 594 14"/></svg>
-            </span></span>
-          </h1>
+    <section class="hero" data-theme="dark">
+      <div class="hero__bg" data-speed="0.35"><img src="assets/hero-trails.jpg" alt="" fetchpriority="high"></div>
+      <canvas class="hero__streaks" aria-hidden="true"></canvas>
+      <div class="hero__shade"></div>
+      <div class="hero__inner wrap">
+        <p class="kicker hero__kicker"><span class="line"></span>Independent automotive advisor</p>
+        <h1 class="hero__title">
+          <span class="mask"><span>Your next car,</span></span>
+          <span class="mask red"><span><em>personally handled.</em></span></span>
+        </h1>
+        <div class="hero__foot">
           <p class="hero__lede">One call puts forty-eight years of relationships, and a true joy in serving people, on your side — the right car, the right person to buy it from, and every dollar of equity you’ve earned. Most brands, new and pre-owned.</p>
           <div class="hero__ctas">
             <a class="btn" href="#contact" data-magnetic>Start a conversation <span class="arrow">→</span></a>
-            <a class="btn btn--line" href="tel:+12484313612" data-magnetic>Call 248-431-3612</a>
+            <a class="btn btn--ghost" href="tel:+12484313612" data-magnetic>Call 248-431-3612</a>
           </div>
         </div>
-        <figure class="hero__photo">
-          <div class="hero__frame"><img src="assets/bob-robb-bw.jpg" alt="Bob Robb" fetchpriority="high"></div>
-          <div class="seal" aria-hidden="true">
-            <svg viewBox="0 0 200 200"><defs><path id="sealpath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-              <text><textPath href="#sealpath">SINCE 1978 · BUILT ON HANDSHAKES · SINCE 1978 · BUILT ON HANDSHAKES ·</textPath></text></svg>
-            <b>48</b><small>years</small>
-          </div>
-          <figcaption class="hand">Talk soon.</figcaption>
-        </figure>
       </div>
       <a class="scrollcue" href="#stats" aria-label="Scroll down"><span>Scroll</span><i></i></a>
     </section>
@@ -111,20 +101,12 @@
     <!-- ABOUT -->
     <section class="about" id="about" data-theme="dark">
       <div class="wrap about__grid">
-        <div class="about__career">
-          <p class="kicker reveal"><span class="line"></span>Every seat in the store</p>
-            <ol class="seats" aria-label="Career path">
-              <li><span>1978</span>Porter</li>
-              <li>Service advisor</li>
-              <li>Fleet sales &amp; leasing</li>
-              <li>Retail sales</li>
-              <li>Finance</li>
-              <li>Used-car manager</li>
-              <li>Sales manager</li>
-              <li><span>2001</span>Luxury sales &amp; leasing</li>
-              <li class="now"><span>2026</span>Independent</li>
-            </ol>
-        </div>
+        <figure class="about__photo" data-clip>
+          <div class="about__frame">
+            <img src="assets/bob-robb-bw.jpg" alt="Bob Robb" data-speed="-0.08" loading="lazy">
+          </div>
+          <figcaption><span>Bob Robb</span><span>Oakland, MI · Palm Beach, FL</span></figcaption>
+        </figure>
         <div class="about__copy">
           <p class="kicker reveal"><span class="line"></span>About Bob Robb</p>
           <h2 class="title reveal">Hired to wash cars.<br><em>Trusted since 1978.</em></h2>
@@ -132,6 +114,17 @@
           <p class="reveal">Every seat taught him something about taking care of people. Bob Robb sees a deal the way the store, the lender and the buyer see it, so he knows where the value is and exactly who to call. Now independent, he devotes all of it to his clients — at whichever store has the right car — for the simple joy of getting it right for them.</p>
           <p class="hand hand--lg reveal">Built on handshakes.</p>
 
+          <ol class="seats" aria-label="Career path">
+            <li><span>1978</span>Porter</li>
+            <li>Service advisor</li>
+            <li>Fleet sales &amp; leasing</li>
+            <li>Retail sales</li>
+            <li>Finance</li>
+            <li>Used-car manager</li>
+            <li>Sales manager</li>
+            <li><span>2001</span>Luxury sales &amp; leasing</li>
+            <li class="now"><span>2026</span>Independent</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -179,7 +172,7 @@
     <!-- HOW IT WORKS (pinned) -->
     <section class="how" id="how" data-theme="dark">
       <div class="how__pin">
-        <div class="how__bg" aria-hidden="true"></div>
+        <div class="how__bg" aria-hidden="true"><img src="assets/trails-2.jpg" alt=""></div>
         <div class="wrap how__inner">
           <div class="how__head">
             <p class="kicker"><span class="line"></span>How it works</p>
