@@ -188,7 +188,7 @@
     const loop = () => {
       boost += (vel - boost) * 0.08;
       vel *= 0.9;
-      const speed = 0.6 + Math.min(Math.abs(boost) * 0.25, 12);
+      const speed = 0.95 + Math.min(Math.abs(boost) * 0.25, 12);
       tickX -= speed * (boost < -0.5 ? -1 : 1);
       if (tickX <= -half) tickX += half;
       if (tickX > 0) tickX -= half;
