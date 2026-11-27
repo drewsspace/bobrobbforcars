@@ -1,400 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bob Robb &mdash; Personal Automotive Concierge</title>
-<meta name="description" content="Four decades in the automotive industry. Any make, any model, sourced personally. A concierge car-buying service for discerning clients.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bob Robb — Independent Automotive Advisor · BobRobb4Cars</title>
+  <meta name="description" content="Forty-eight years of relationships in the car business, working for you. Bob Robb finds your next car across every brand, protects your lease-end equity, and sells the car you have outgrown.">
+  <meta name="theme-color" content="#0E0F11">
+  <meta property="og:title" content="Bob Robb — Your next car, personally handled.">
+  <meta property="og:description" content="48 years of relationships in the car business, working for you across every brand.">
+  <meta property="og:image" content="assets/hero-trails.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="is-loading">
 
-<!-- CUSTOM CURSOR -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <span class="cursor-label" id="cursorLabel"></span>
-</div>
-
-<!-- SCROLL PROGRESS BAR -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<!-- SECTION INDICATOR -->
-<aside class="section-indicator" id="sectionIndicator" aria-hidden="true">
-  <a href="#hero" data-label="Home"><span></span></a>
-  <a href="#approach" data-label="Approach"><span></span></a>
-  <a href="#process" data-label="Process"><span></span></a>
-  <a href="#services" data-label="Services"><span></span></a>
-  <a href="#about" data-label="About"><span></span></a>
-  <a href="#contact" data-label="Contact"><span></span></a>
-</aside>
-
-<!-- LOADING SCREEN -->
-<div class="loader" id="loader">
-  <div class="loader-bg" id="loaderBg"></div>
-  <div class="loader-content">
-    <div class="loader-mark">
-      <span class="loader-dot"></span>
-      <span class="loader-text">Bob Robb</span>
-    </div>
-    <div class="loader-progress">
-      <div class="loader-progress-track"><span id="loaderBar"></span></div>
-      <div class="loader-progress-num"><span id="loaderNum">0</span><em>%</em></div>
-    </div>
+  <!-- Intro curtain -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark"><span>BOBROBB</span><b>4</b><span>CARS</span></div>
+    <div class="loader__bar"><i></i></div>
   </div>
-  <div class="loader-slab loader-slab--top"></div>
-  <div class="loader-slab loader-slab--bottom"></div>
-</div>
 
-<!-- NAVIGATION -->
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">
-    <span class="nav-logo-mark">BR</span>
-    <span class="nav-logo-text">Bob Robb</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#approach">Approach</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="tel:+12485543591" class="nav-phone">(248) 554&ndash;3591</a>
-  <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle menu">
-    <span></span><span></span>
-  </button>
-</nav>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="cursor" aria-hidden="true"><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <ul>
-    <li><a href="#approach">Approach</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="tel:+12485543591" class="mobile-phone">(248) 554&ndash;3591</a></li>
-  </ul>
-</div>
+  <header class="nav" id="nav">
+    <a class="mark" href="#top" aria-label="BobRobb4Cars, back to top">BOBROBB<b>4</b>CARS</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#dealers">For dealers</a>
+    </nav>
+    <a class="nav__call" href="tel:+12484313612"><span class="dot"></span>248-431-3612</a>
+    <a class="btn btn--sm nav__cta" href="#contact" data-magnetic>Contact</a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
 
-<!-- HERO -->
-<section class="hero" id="hero" data-cursor-spotlight>
-  <div class="hero-bg" data-parallax data-parallax-speed="0.18">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/25_Cadillac_Escalade_IQ_Luxury_1.jpg/1920px-25_Cadillac_Escalade_IQ_Luxury_1.jpg" alt="" class="hero-bg-img">
-    <div class="hero-overlay"></div>
-    <div class="hero-spotlight" id="heroSpotlight"></div>
-    <div class="hero-grain"></div>
+  <div class="menu" id="menu" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#dealers">For dealers</a>
+    <a href="#contact">Contact</a>
+    <a class="menu__call" href="tel:+12484313612">Call or text 248-431-3612</a>
   </div>
-  <div class="hero-content">
-    <div class="hero-eyebrow" data-split-words>Personal Automotive Concierge</div>
-    <h1 class="hero-h1"><span class="hero-line" data-split-letters>The car you want.</span><span class="hero-line hero-line--em" data-split-letters>Already arranged.</span></h1>
-    <p class="hero-sub" data-split-words>Any make. Any model. Sourced personally from a four-decade network of dealer relationships &mdash; delivered on your terms.</p>
-    <div class="hero-ctas reveal">
-      <a href="#contact" class="btn btn-primary magnetic" data-cursor="start"><span>Start a Conversation</span></a>
-      <a href="tel:+12485543591" class="btn btn-ghost magnetic" data-cursor="call"><span>Call (248) 554&ndash;3591</span></a>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
 
-<!-- APPROACH / POSITIONING -->
-<section id="approach" class="section-pad approach">
-  <div class="approach-inner">
-    <div class="section-eyebrow reveal">The Approach</div>
-    <h2 class="approach-headline reveal">
-      Not a dealership. <em>A concierge.</em>
-    </h2>
-    <div class="approach-grid">
-      <p class="approach-lede reveal" data-reveal-words>
-        Buying a car should feel as considered as the car itself. Bob works for you &mdash; not the lot. One conversation replaces a month of showrooms, spreadsheets, and sales pitches.
-      </p>
-      <div class="approach-stats">
-        <div class="stat reveal">
-          <div class="stat-num"><span class="counter" data-count="40">0</span><span class="stat-suffix">+</span></div>
-          <div class="stat-label">Years in the industry</div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num"><span class="counter" data-count="50">0</span></div>
-          <div class="stat-label">States served</div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num"><span class="counter" data-count="1">0</span></div>
-          <div class="stat-label">Point of contact, start to finish</div>
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" data-theme="dark">
+      <div class="hero__bg" data-speed="0.35"><img src="assets/hero-trails.jpg" alt="" fetchpriority="high"></div>
+      <canvas class="hero__streaks" aria-hidden="true"></canvas>
+      <div class="hero__shade"></div>
+      <div class="hero__inner wrap">
+        <p class="kicker hero__kicker"><span class="line"></span>Independent automotive advisor<span class="hide-sm"> · Michigan &amp; Florida</span></p>
+        <h1 class="hero__title">
+          <span class="mask"><span>Your next car,</span></span>
+          <span class="mask red"><span><em>personally handled.</em></span></span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__lede">One call puts forty-eight years of relationships to work for you — the right car, the right person to buy it from, and every dollar of equity you’ve earned. Any brand, new or pre-owned.</p>
+          <div class="hero__ctas">
+            <a class="btn" href="#contact" data-magnetic>Start a conversation <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="tel:+12484313612" data-magnetic>Call 248-431-3612</a>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+      <a class="scrollcue" href="#stats" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+    </section>
 
-<!-- MARQUEE TICKER -->
-<section class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <div class="marquee-row">
-      <span>Any make</span><span class="marquee-sep">&#9830;</span>
-      <span><em>Any model</em></span><span class="marquee-sep">&#9830;</span>
-      <span>Personally sourced</span><span class="marquee-sep">&#9830;</span>
-      <span><em>Nationwide delivery</em></span><span class="marquee-sep">&#9830;</span>
-      <span>Forty years</span><span class="marquee-sep">&#9830;</span>
-      <span><em>Handled</em></span><span class="marquee-sep">&#9830;</span>
-    </div>
-    <div class="marquee-row" aria-hidden="true">
-      <span>Any make</span><span class="marquee-sep">&#9830;</span>
-      <span><em>Any model</em></span><span class="marquee-sep">&#9830;</span>
-      <span>Personally sourced</span><span class="marquee-sep">&#9830;</span>
-      <span><em>Nationwide delivery</em></span><span class="marquee-sep">&#9830;</span>
-      <span>Forty years</span><span class="marquee-sep">&#9830;</span>
-      <span><em>Handled</em></span><span class="marquee-sep">&#9830;</span>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process" class="process-pin">
-  <div class="process-pin-track">
-    <div class="process-intro">
-      <div class="section-eyebrow">The Process</div>
-      <h2 class="process-headline">Three steps.<br><em>No showroom.</em></h2>
-      <div class="process-progress">
-        <span class="process-progress-label">01 / 03</span>
-        <div class="process-progress-bar"><span></span></div>
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Any brand</span><b>✦</b><span>New or pre-owned</span><b>✦</b><span>Lease-end equity</span><b>✦</b><span>One phone call</span><b>✦</b><span>Introduced by name</span><b>✦</b><span>Since 1978</span><b>✦</b><span>Oakland, MI</span><b>✦</b><span>Palm Beach, FL</span><b>✦</b>
       </div>
     </div>
 
-    <article class="process-panel" data-step="01">
-      <div class="panel-num">01</div>
-      <div class="panel-body">
-        <div class="panel-eyebrow">Step One</div>
-        <h3>Tell Bob what you want.</h3>
-        <p>Budget. Style. Must&#8209;haves. Timing. A 15&#8209;minute call covers everything &mdash; new or pre&#8209;owned, lease or purchase, any brand.</p>
-      </div>
-    </article>
+    <!-- STATS -->
+    <section class="stats wrap" id="stats" data-theme="dark">
+      <div class="stat reveal"><strong data-count="1978" data-plain>1978</strong><span>First day in the business</span></div>
+      <div class="stat reveal"><strong><i data-count="48">48</i></strong><span>Years of relationships</span></div>
+      <div class="stat reveal"><strong><i data-count="8">8</i>×</strong><span>Cars bought by a single client</span></div>
+      <div class="stat reveal"><strong>Any</strong><span>Brand, new or pre-owned</span></div>
+    </section>
 
-    <article class="process-panel" data-step="02">
-      <div class="panel-num">02</div>
-      <div class="panel-body">
-        <div class="panel-eyebrow">Step Two</div>
-        <h3>He sources from his network.</h3>
-        <p>Decades of relationships with dealership sales reps across the country mean the right vehicle often isn&rsquo;t on a lot near you &mdash; but Bob knows who has it.</p>
+    <!-- QUOTE (scrubbed) -->
+    <section class="quote" data-theme="light">
+      <div class="wrap narrow">
+        <p class="quote__text" data-scrub-words data-red-from="7">You make one call. Bob makes every call after that.</p>
+        <p class="hand reveal">Since 1978.</p>
       </div>
-    </article>
+    </section>
 
-    <article class="process-panel" data-step="03">
-      <div class="panel-num">03</div>
-      <div class="panel-body">
-        <div class="panel-eyebrow">Step Three</div>
-        <h3>You drive it home.</h3>
-        <p>Paperwork, trade&#8209;in, delivery, coordination &mdash; handled. Most clients spend less than an hour of their time on the entire transaction.</p>
-      </div>
-    </article>
-  </div>
-</section>
+    <!-- ABOUT -->
+    <section class="about" id="about" data-theme="dark">
+      <div class="wrap about__grid">
+        <figure class="about__photo" data-clip>
+          <div class="about__frame">
+            <img src="assets/bob-robb-bw.jpg" alt="Bob Robb" data-speed="-0.08" loading="lazy">
+          </div>
+          <figcaption><span>Bob Robb</span><span>Oakland, MI · Palm Beach, FL</span></figcaption>
+        </figure>
+        <div class="about__copy">
+          <p class="kicker reveal"><span class="line"></span>About Bob</p>
+          <h2 class="title reveal">Hired to wash cars.<br><em>Trusted for 48 years.</em></h2>
+          <p class="lede reveal">Bob started in June 1978 as a porter, washing cars to pay for college. He made it his life’s work. Over the next four decades he worked every seat in the store — service, fleet and leasing, retail, finance, used cars, management — then spent twenty-five years as a luxury sales and leasing consultant.</p>
+          <p class="reveal">That breadth is the point. Bob sees a deal the way the store, the lender and the buyer see it, so he knows where the value is and exactly who to call. Now independent, he puts all of it to work for his clients — at whichever store has the right car.</p>
+          <p class="hand hand--lg reveal">Since 1978.</p>
 
-<!-- SERVICES -->
-<section id="services" class="section-pad services">
-  <div class="services-inner">
-    <div class="section-eyebrow reveal">Services</div>
-    <h2 class="section-headline reveal">Whatever the vehicle, whatever the terms.</h2>
-
-    <div class="services-grid">
-      <div class="service-card reveal" data-tilt>
-        <div class="service-num">I.</div>
-        <h3>New Vehicles</h3>
-        <p>Every major domestic and import brand. Factory orders, allocations, hard&#8209;to&#8209;find trims &mdash; handled through established dealer partners.</p>
-      </div>
-      <div class="service-card reveal" data-tilt>
-        <div class="service-num">II.</div>
-        <h3>Pre&#8209;Owned</h3>
-        <p>Inspected, verified, and matched to your specification. Certified pre&#8209;owned through cultivated collectibles.</p>
-      </div>
-      <div class="service-card reveal" data-tilt>
-        <div class="service-num">III.</div>
-        <h3>Lease Strategy</h3>
-        <p>Multi&#8209;manufacturer comparison on incentives, residuals, and money factor. The right lease is rarely the first one quoted.</p>
-      </div>
-      <div class="service-card reveal" data-tilt>
-        <div class="service-num">IV.</div>
-        <h3>Trade&#8209;In &amp; Consignment</h3>
-        <p>A private&#8209;market appraisal on your current vehicle, with multiple outlets bid against one another to maximize value.</p>
-      </div>
-      <div class="service-card reveal" data-tilt>
-        <div class="service-num">V.</div>
-        <h3>Nationwide Delivery</h3>
-        <p>Home base is Metro Detroit. Reach is national &mdash; enclosed transport coordinated door&#8209;to&#8209;door anywhere in the US.</p>
-      </div>
-      <div class="service-card reveal" data-tilt>
-        <div class="service-num">VI.</div>
-        <h3>Family &amp; Fleet</h3>
-        <p>From a teenager&rsquo;s first car to a household fleet refresh. One relationship, every vehicle in the driveway.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials" class="section-pad testimonials">
-  <div class="testimonials-inner">
-    <div class="section-eyebrow reveal">In Their Words</div>
-    <h2 class="section-headline reveal">Clients who don&rsquo;t buy cars any other way.</h2>
-
-    <div class="testimonial-grid">
-      <figure class="testimonial reveal">
-        <blockquote>
-          &ldquo;I&rsquo;ve bought eight cars from Bob. Every time it feels less like a transaction and more like a favor from a friend who happens to be the best in the business.&rdquo;
-        </blockquote>
-        <figcaption>
-          <span class="t-name">Longtime Client</span>
-          <span class="t-meta">Bloomfield Hills, MI &middot; 8 vehicles</span>
-        </figcaption>
-      </figure>
-
-      <figure class="testimonial reveal">
-        <blockquote>
-          &ldquo;We wanted a specific trim that was sold out within 200 miles. Bob found it in two days, had it trucked to our driveway, and saved us the weekend we&rsquo;d planned to spend on dealership lots.&rdquo;
-        </blockquote>
-        <figcaption>
-          <span class="t-name">Family Client</span>
-          <span class="t-meta">Birmingham, MI &middot; New Escalade</span>
-        </figcaption>
-      </figure>
-
-      <figure class="testimonial reveal">
-        <blockquote>
-          &ldquo;Bob is who I call before I start looking. He listens, pushes back when I&rsquo;m wrong, and brings back three options instead of thirty.&rdquo;
-        </blockquote>
-        <figcaption>
-          <span class="t-name">Repeat Client</span>
-          <span class="t-meta">Naples, FL &middot; Out&#8209;of&#8209;state delivery</span>
-        </figcaption>
-      </figure>
-    </div>
-    <p class="testimonial-note reveal">References available on request.</p>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="section-pad about">
-  <div class="about-inner">
-    <div class="about-visual reveal">
-      <div class="about-portrait" data-portrait-reveal data-cursor="view">
-        <img src="assets/bob-robb.png" alt="Bob Robb portrait">
-      </div>
-      <div class="about-caption">Bob Robb &middot; Troy, Michigan</div>
-    </div>
-    <div class="about-copy">
-      <div class="section-eyebrow reveal">About Bob</div>
-      <h2 class="reveal">A career built on <em>handshakes.</em></h2>
-      <p class="reveal" data-reveal-words>
-        Bob Robb has spent more than forty years on the automotive side of the table &mdash; first as a salesman, then a leasing specialist, now as the person his clients send their families, their neighbors, and their companies to.
-      </p>
-      <p class="reveal" data-reveal-words>
-        His home base is Suburban Cadillac Buick at the Troy Motor Mall, the flagship of the Suburban Collection. That tenure is the quiet foundation of the broker practice: four decades of trust, a rolodex of sales managers at dealerships from Michigan to the coasts, and the professional credibility to move a transaction through any brand, in any state, quickly and without drama.
-      </p>
-      <p class="reveal" data-reveal-words>
-        What clients hire Bob for isn&rsquo;t access &mdash; the internet has democratized that. They hire him for judgment. Which model is actually worth the premium. Which trim will hold value. Which dealership will honor the deal after the ink dries. Those answers only come from forty years of watching it play out.
-      </p>
-      <div class="about-sig reveal">
-        <div class="sig-name">Bob Robb</div>
-        <div class="sig-title">Personal Automotive Concierge</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="section-pad contact">
-  <div class="contact-inner">
-    <div class="contact-copy">
-      <div class="section-eyebrow reveal">Start a Conversation</div>
-      <h2 class="reveal">Tell Bob about the car you&rsquo;re looking for.</h2>
-      <p class="reveal">A short note is all it takes. Most clients hear back within the same business day.</p>
-
-      <div class="contact-direct">
-        <div class="direct-item reveal">
-          <div class="direct-label">Direct line</div>
-          <a href="tel:+12485543591" class="direct-value">(248) 554&ndash;3591</a>
-        </div>
-        <div class="direct-item reveal">
-          <div class="direct-label">Email</div>
-          <a href="mailto:brobb@suburbancollection.com" class="direct-value">brobb@suburbancollection.com</a>
-        </div>
-        <div class="direct-item reveal">
-          <div class="direct-label">Home base</div>
-          <div class="direct-value">Suburban Cadillac Buick<br>Troy Motor Mall &middot; Troy, MI</div>
+          <ol class="seats" aria-label="Career path">
+            <li><span>1978</span>Porter</li>
+            <li>Service advisor</li>
+            <li>Fleet sales &amp; leasing</li>
+            <li>Retail sales</li>
+            <li>Finance</li>
+            <li>Used-car manager</li>
+            <li>Sales manager</li>
+            <li><span>2001</span>Luxury sales &amp; leasing</li>
+            <li class="now"><span>2026</span>Independent</li>
+          </ol>
         </div>
       </div>
-    </div>
+    </section>
 
-    <form class="contact-form reveal" id="contactForm" novalidate>
-      <div class="form-row">
-        <label class="field">
-          <span>Name</span>
-          <input type="text" name="name" required autocomplete="name">
-        </label>
-        <label class="field">
-          <span>Phone</span>
-          <input type="tel" name="phone" autocomplete="tel">
-        </label>
+    <!-- SERVICES -->
+    <section class="services" id="services" data-theme="light">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker reveal"><span class="line"></span>What Bob does</p>
+          <h2 class="title reveal">Three ways<br><em>Bob helps.</em></h2>
+          <p class="head__aside reveal">Simple, personal, and on your side of the table. You make one call; Bob does the legwork.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal" data-tilt>
+            <span class="card__num">01</span>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="17" cy="18" r="7"/><circle cx="33" cy="18" r="7"/><path d="M6 40c1.5-7 6-10 11-10s9.5 3 11 10M22 34c2-3 6-4 11-4 5 0 9.5 3 11 10"/></svg>
+            </div>
+            <h3>Find your next car</h3>
+            <p class="card__tag">Any brand · New or pre-owned</p>
+            <p>Tell Bob what you’re thinking. He narrows it down, finds the car — out of state if that’s where it is — and introduces you to a salesperson he trusts, who is expecting you.</p>
+          </article>
+          <article class="card reveal" data-tilt>
+            <span class="card__num">02</span>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M6 38h36M12 38V24M22 38V16M32 38V20M40 10l-6 6-6-4-8 8"/></svg>
+            </div>
+            <h3>Lease ending?</h3>
+            <p class="card__tag">Keep the equity</p>
+            <p>When your car is worth more than its buyout, that difference belongs to you. Bob reads the numbers, avoids fees that can be waived, and makes sure the equity lands in your next deal.</p>
+          </article>
+          <article class="card reveal" data-tilt>
+            <span class="card__num">03</span>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="22" rx="3"/><circle cx="24" cy="25" r="5"/><path d="M12 20h3M33 30h3"/></svg>
+            </div>
+            <h3>Sell a car you’ve outgrown</h3>
+            <p class="card__tag">One firm number · One check</p>
+            <p>The extra car in the driveway, or one left behind in an estate. Send a few photos, get a firm number from a buyer Bob has trusted for years, and it’s picked up and paid for.</p>
+          </article>
+        </div>
       </div>
-      <label class="field">
-        <span>Email</span>
-        <input type="email" name="email" required autocomplete="email">
-      </label>
-      <div class="form-row">
-        <label class="field">
-          <span>Vehicle of interest</span>
-          <input type="text" name="vehicle" placeholder="Make, model, trim &mdash; or simply a style">
-        </label>
-        <label class="field">
-          <span>Timing</span>
-          <select name="timing">
-            <option value="">Select&hellip;</option>
-            <option>This month</option>
-            <option>Next 1&ndash;3 months</option>
-            <option>3&ndash;6 months</option>
-            <option>Exploring</option>
-          </select>
-        </label>
-      </div>
-      <label class="field">
-        <span>Budget &amp; notes</span>
-        <textarea name="notes" rows="4" placeholder="Anything Bob should know &mdash; trade-in, delivery location, must-haves."></textarea>
-      </label>
-      <button type="submit" class="btn btn-primary btn-block magnetic"><span>Send to Bob</span></button>
-      <p class="form-note">Your note opens in your mail app addressed to <a href="mailto:brobb@suburbancollection.com">brobb@suburbancollection.com</a>.</p>
-    </form>
-  </div>
-</section>
+    </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-logo">
-        <span class="footer-logo-mark">BR</span>
-        <span class="footer-logo-text">Bob Robb <em>for cars</em></span>
+    <!-- HOW IT WORKS (pinned) -->
+    <section class="how" id="how" data-theme="dark">
+      <div class="how__pin">
+        <div class="how__bg" aria-hidden="true"><img src="assets/trails-2.jpg" alt=""></div>
+        <div class="wrap how__inner">
+          <div class="how__head">
+            <p class="kicker"><span class="line"></span>How it works</p>
+            <h2 class="title">One call.<br><em>Then it’s handled.</em></h2>
+            <div class="how__meter"><i></i></div>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__n">01</span>
+              <h3>Tell Bob what you want.</h3>
+              <p>A call or a text — that’s your part. What you drive, what you like, what needs to change, and when.</p>
+            </li>
+            <li class="step">
+              <span class="step__n">02</span>
+              <h3>He finds it, and calls ahead.</h3>
+              <p>Across brands and, if needed, across state lines. Bob sets you up with someone he trusts, who already knows you’re coming.</p>
+            </li>
+            <li class="step">
+              <span class="step__n">03</span>
+              <h3>A second look, then the keys.</h3>
+              <p>Bob reviews the deal before you sign, takes care of your old car, and stays in touch for the next car, and the one after that.</p>
+            </li>
+          </ol>
+        </div>
       </div>
-      <p class="footer-tag">Personal Automotive Concierge &middot; Troy, Michigan</p>
-    </div>
-    <div class="footer-meta">
-      <a href="tel:+12485543591">(248) 554&ndash;3591</a>
-      <a href="mailto:brobb@suburbancollection.com">brobb@suburbancollection.com</a>
-      <span>bobrobbforcars.com</span>
-    </div>
-    <div class="footer-fine">
-      &copy; <span id="year"></span> Bob Robb. Personal automotive concierge services. Vehicle transactions are executed through franchised, licensed dealer partners.
-    </div>
-  </div>
-</footer>
+    </section>
 
-<script src="script.js"></script>
+    <!-- PAY BAND -->
+    <section class="pay" data-theme="red">
+      <div class="wrap pay__grid">
+        <h2 class="pay__title reveal">Bob’s advice<br>is free to you.</h2>
+        <div class="pay__copy reveal">
+          <p>When Bob introduces you to a partner store and you take delivery, the store pays him a referral fee — disclosed to you in writing, up front.</p>
+          <p>You are always free to buy anywhere. Bob will still look over the deal for you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews" data-theme="dark">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker reveal"><span class="line"></span>In their words</p>
+          <h2 class="title reveal">Clients come back.<br><em>Some, eight times.</em></h2>
+        </div>
+        <div class="quotes">
+          <figure class="q reveal">
+            <span class="q__mark" aria-hidden="true">“</span>
+            <blockquote>I have bought <strong>eight</strong> cars from Bob Robb.</blockquote>
+            <figcaption>Client review · 2021</figcaption>
+          </figure>
+          <figure class="q reveal">
+            <span class="q__mark" aria-hidden="true">“</span>
+            <blockquote>Bob Robb is the best and treats all clients with respect.</blockquote>
+            <figcaption>Client review · 2024</figcaption>
+          </figure>
+          <figure class="q reveal">
+            <span class="q__mark" aria-hidden="true">“</span>
+            <blockquote>The consummate professional.</blockquote>
+            <figcaption>Client review</figcaption>
+          </figure>
+        </div>
+        <p class="reviews__note reveal">Excerpts from public client reviews of Bob on DealerRater. Clients there report buying four, five and eight vehicles from him.</p>
+      </div>
+    </section>
+
+    <!-- DEALERS -->
+    <section class="dealers" id="dealers" data-theme="light">
+      <div class="wrap dealers__grid">
+        <div class="dealers__col">
+          <p class="kicker reveal"><span class="line"></span>For dealers</p>
+          <h2 class="title reveal">New clients,<br><em>introduced by name.</em></h2>
+          <p class="reveal">Bob sends clients who know exactly what they want, to a salesperson he has called ahead. Terms are on one page, agreed up front, and you pay only when the client takes delivery.</p>
+          <ul class="checks reveal">
+            <li>Pre-qualified clients, introduced by name</li>
+            <li>Appointments arranged in advance</li>
+            <li>A written referral agreement, paid on delivery</li>
+          </ul>
+          <a class="btn btn--dark reveal" href="#contact" data-topic="Becoming a partner store" data-magnetic>Become a partner store <span class="arrow">→</span></a>
+        </div>
+        <div class="dealers__col dealers__col--coach">
+          <p class="kicker reveal"><span class="line"></span>For sales teams</p>
+          <h2 class="title reveal">Timeless fundamentals,<br><em>taught on your floor.</em></h2>
+          <ol class="fundamentals">
+            <li class="reveal"><span><b>Greet everyone.</b> Every person in the room matters.</span></li>
+            <li class="reveal"><span><b>Listen first.</b> Let clients tell you how they want to be sold.</span></li>
+            <li class="reveal"><span><b>Build the bench.</b> Know your counterpart across the street.</span></li>
+            <li class="reveal"><span><b>Work the maturities.</b> Call every lease six months out.</span></li>
+            <li class="reveal"><span><b>Guard your schedule.</b> Protect the time you spend with clients.</span></li>
+            <li class="reveal"><span><b>Call on a name.</b> An introduction beats a cold call.</span></li>
+          </ol>
+          <a class="link reveal" href="#contact" data-topic="Coaching for my sales team">Bring Bob to your team →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" data-theme="dark">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="wrap contact__grid">
+        <div class="contact__copy">
+          <p class="kicker reveal"><span class="line"></span>Start a conversation</p>
+          <h2 class="title title--xl reveal">Tell me what you want.<br><em>I’ll find it.</em></h2>
+          <p class="lede reveal">A short note or a quick call is all it takes. Bob replies personally.</p>
+          <a class="bigphone reveal" href="tel:+12484313612" data-magnetic>
+            <small>Call or text</small>
+            <span>248-431-3612</span>
+          </a>
+          <div class="offices reveal"><div><small>Office</small><span>Oakland, Michigan</span></div><div><small>Office</small><span>Palm Beach, Florida</span></div></div>
+        </div>
+
+        <form class="form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" action="/thanks.html">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hp"><label>Leave blank <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><input id="f-name" name="name" required autocomplete="name" placeholder=" "><label for="f-name">Name</label></div>
+          <div class="row">
+            <div class="field"><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder=" "><label for="f-phone">Phone</label></div>
+            <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" "><label for="f-email">Email</label></div>
+          </div>
+          <fieldset class="topics">
+            <legend>I’m looking for help with</legend>
+            <label><input type="radio" name="topic" value="Finding my next car" checked><span>Finding my next car</span></label>
+            <label><input type="radio" name="topic" value="My lease is ending"><span>My lease is ending</span></label>
+            <label><input type="radio" name="topic" value="Selling a car"><span>Selling a car</span></label>
+            <label><input type="radio" name="topic" value="Becoming a partner store"><span>Partner store</span></label>
+            <label><input type="radio" name="topic" value="Coaching for my sales team"><span>Team coaching</span></label>
+          </fieldset>
+          <div class="field"><textarea id="f-msg" name="details" rows="4" placeholder=" "></textarea><label for="f-msg">A few details — vehicle, timing, anything else</label></div>
+          <button class="btn btn--full" type="submit" data-magnetic>Send to Bob <span class="arrow">→</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-theme="dark">
+    <div class="wrap">
+      <div class="footer__big" aria-hidden="true">BOBROBB<b>4</b>CARS</div>
+      <div class="footer__row">
+        <p>Bob Robb · Independent automotive advisor · Offices in Oakland, MI and Palm Beach, FL</p>
+        <p><a href="tel:+12484313612">248-431-3612</a></p>
+      </div>
+      <p class="footer__legal">All fees are disclosed in writing before any transaction. BobRobb4Cars is an independent advisor; brand names identify vehicles only. © 2026 BobRobb4Cars.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
