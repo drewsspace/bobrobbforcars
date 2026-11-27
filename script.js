@@ -103,7 +103,7 @@
       btn.disabled = false; btn.innerHTML = label;
       let note = $('.form__note', form);
       if (!note) { note = document.createElement('p'); note.className = 'form__note'; form.appendChild(note); }
-      note.innerHTML = 'Bob would love to hear from you directly — please call or text <a href="tel:+12484313612">248-431-3612</a>.';
+      note.innerHTML = 'Bob Robb would love to hear from you directly — please call or text <a href="tel:+12484313612">248-431-3612</a>.';
     }
   });
 
