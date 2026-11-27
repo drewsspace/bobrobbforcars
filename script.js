@@ -109,9 +109,8 @@
 
   /* ---------- scroll-driven effects ---------- */
   const bar = $('.progress i');
-  const heroBg = $('.hero__bg');
   const hero = $('.hero');
-  const portrait = $('.about__frame img');
+  const portrait = $('.hero__frame img');
   const seats = $('.seats');
   const seatItems = seats ? $$('li', seats) : [];
   const how = $('.how');
@@ -132,8 +131,6 @@
     lastY = y;
     if (reduce) return;
 
-    // hero parallax
-    if (y < hero.offsetHeight) heroBg.style.transform = `translate3d(0,${y * 0.35}px,0)`;
 
     // quote words
     if (qWords.length) {
@@ -196,58 +193,6 @@
       requestAnimationFrame(loop);
     };
     loop();
-  }
-
-  /* ---------- hero light streaks ---------- */
-  const cv = $('.hero__streaks');
-  if (cv && !reduce) {
-    const ctx = cv.getContext('2d');
-    let w, h, dpr, vx, vy, streaks = [];
-    const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      vx = w * 0.7; vy = h * 0.42; // vanishing point, matches photo
-    };
-    const make = () => {
-      const red = Math.random() < 0.55;
-      const ang = 0.04 + Math.pow(Math.random(), 1.4) * 0.42; // radians below horizontal, heading left
-      return { ang, d: Math.random() * 0.15, sp: 0.004 + Math.random() * 0.012, len: 0.08 + Math.random() * 0.22,
-        red, a: 0.35 + Math.random() * 0.5, wd: 0.6 + Math.random() * 1.4 };
-    };
-    size();
-    streaks = Array.from({ length: innerWidth < 700 ? 22 : 46 }, () => { const s = make(); s.d = Math.random(); return s; });
-    addEventListener('resize', size);
-    let mx = 0, my = 0, tx = 0, ty = 0, visible = true;
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
-    if (finePointer) hero.addEventListener('pointermove', (e) => { tx = (e.clientX / w - 0.5) * 40; ty = (e.clientY / h - 0.5) * 24; });
-    const R = Math.hypot(innerWidth, innerHeight);
-    const draw = () => {
-      requestAnimationFrame(draw);
-      if (!visible) return;
-      mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
-      ctx.clearRect(0, 0, w, h);
-      const ox = vx + mx, oy = vy + my;
-      for (const s of streaks) {
-        s.d += s.sp * (0.4 + s.d * 1.6);
-        if (s.d > 1.1) Object.assign(s, make());
-        const d1 = Math.pow(s.d, 2) * R, d0 = Math.pow(Math.max(0, s.d - s.len), 2) * R;
-        const cx = Math.cos(s.ang), cy = Math.sin(s.ang);
-        // streaks fly from the vanishing point toward the viewer (down and to the left)
-        const x0 = ox - cx * d0, y0 = oy + cy * d0;
-        const x1 = ox - cx * d1, y1 = oy + cy * d1;
-        const g = ctx.createLinearGradient(x0, y0, x1, y1);
-        const col = s.red ? '224,41,63' : '225,228,232';
-        const fade = Math.min(1, s.d * 3) * s.a;
-        g.addColorStop(0, `rgba(${col},0)`);
-        g.addColorStop(1, `rgba(${col},${fade})`);
-        ctx.strokeStyle = g;
-        ctx.lineWidth = s.wd * (0.4 + s.d * 1.8);
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      }
-    };
-    draw();
   }
 
   /* ---------- 3D tilt cards ---------- */
