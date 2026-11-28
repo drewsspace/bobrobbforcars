@@ -357,3 +357,9 @@ body:not(.is-loading) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .tagline blockquote{margin:0 0 10px;font:300 italic clamp(28px,2.8vw,42px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--paper)}
 .tagline .hand{font-size:32px;margin:0}
 .how__ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+
+/* pay band: title + single CTA */
+.pay__grid{grid-template-columns:1fr;gap:40px;justify-items:start}
+.btn--light{--bg:#fff;color:var(--red-l)}
+.btn--light::before{background:var(--ink)}
+.btn--light:hover{color:#fff;border-color:var(--ink)}
