@@ -367,3 +367,4 @@ body:not(.is-loading) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 /* how it works: kicker above steps, single column */
 .how__inner{grid-template-columns:1fr;max-width:900px;gap:24px}
 .how__head .kicker{margin:0}
+.how{height:380vh}@media (max-width:820px){.how{height:auto}}
