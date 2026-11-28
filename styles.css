@@ -351,3 +351,8 @@ body:not(.is-loading) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .proof .stat strong{color:var(--red)}
 .proof .stat:nth-child(2) strong{color:var(--paper)}
 @media (max-width:820px){.proof{grid-template-columns:1fr;row-gap:34px}.proof .stat{border-left:0;padding-left:0}}
+
+/* about: Bob Robb's tagline */
+.tagline{margin:26px 0 48px;padding:6px 0 6px 26px;border-left:2px solid var(--red);max-width:620px}
+.tagline blockquote{margin:0 0 10px;font:300 italic clamp(28px,2.8vw,42px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--paper)}
+.tagline .hand{font-size:32px;margin:0}
