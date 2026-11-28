@@ -157,17 +157,6 @@
       seatItems.forEach((li, i) => li.classList.toggle('lit', p >= (i + 0.5) / seatItems.length));
     }
 
-    // pinned steps
-    if (how && innerWidth > 820) {
-      const r = how.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - vh));
-      how.style.setProperty('--p', p);
-      const active = Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999));
-      steps.forEach((s, i) => {
-        s.classList.toggle('on', i === active);
-        s.classList.toggle('done', i < active);
-      });
-    }
 
     // footer wordmark fill
     if (footBig) {
