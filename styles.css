@@ -343,3 +343,5 @@ body:not(.is-loading) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .hero__asks li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--red)}
 .hero__asks b{color:#fff;font-weight:700;margin-right:4px}
 .hero__sign{font-size:clamp(28px,2.4vw,36px);color:var(--red);margin:22px 0 0;transform:rotate(-2deg);transform-origin:left}
+.seats li small{display:block;margin-top:4px;font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
+.seats li.lit small{color:var(--silver)}
