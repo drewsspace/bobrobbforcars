@@ -34,7 +34,7 @@
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
       <a href="#reviews">Reviews</a>
-      <a href="#dealers">For dealers</a>
+      <a href="#dealers" hidden>For dealers</a>
     </nav>
     <a class="nav__call" href="tel:+12484313612"><span class="dot"></span>248-431-3612</a>
     <a class="btn btn--sm nav__cta" href="#contact" data-magnetic>Contact</a>
@@ -46,7 +46,7 @@
     <a href="#services">Services</a>
     <a href="#how">How it works</a>
     <a href="#reviews">Reviews</a>
-    <a href="#dealers">For dealers</a>
+    <a href="#dealers" hidden>For dealers</a>
     <a href="#contact">Contact</a>
     <a class="menu__call" href="tel:+12484313612">Call or text 248-431-3612</a>
   </div>
@@ -240,7 +240,7 @@
     </section>
 
     <!-- DEALERS -->
-    <section class="dealers" id="dealers" data-theme="light">
+    <section class="dealers" id="dealers" data-theme="light" hidden>
       <div class="wrap dealers__grid">
         <div class="dealers__col">
           <p class="kicker reveal"><span class="line"></span>For dealers</p>
@@ -297,8 +297,8 @@
             <label><input type="radio" name="topic" value="Finding my next car" checked><span>Finding my next car</span></label>
             <label><input type="radio" name="topic" value="My lease is ending"><span>My lease is ending</span></label>
             <label><input type="radio" name="topic" value="Selling a car"><span>Selling a car</span></label>
-            <label><input type="radio" name="topic" value="Becoming a partner store"><span>Partner store</span></label>
-            <label><input type="radio" name="topic" value="Coaching for my sales team"><span>Team coaching</span></label>
+            <label hidden><input type="radio" name="topic" value="Becoming a partner store"><span>Partner store</span></label>
+            <label hidden><input type="radio" name="topic" value="Coaching for my sales team"><span>Team coaching</span></label>
           </fieldset>
           <div class="field"><textarea id="f-msg" name="details" rows="4" placeholder=" "></textarea><label for="f-msg">A few details — vehicle, timing, anything else</label></div>
           <button class="btn btn--full" type="submit" data-magnetic>Send to Bob Robb <span class="arrow">→</span></button>

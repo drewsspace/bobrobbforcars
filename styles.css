@@ -333,3 +333,4 @@ body:not(.is-loading) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .offices span{font:400 clamp(20px,1.8vw,26px)/1.2 var(--serif)}
 @media (max-width:820px){.hide-sm{display:none}}
 .form__note{margin:0;font-size:14px;color:var(--silver)}.form__note a{color:#fff;border-bottom:1px solid var(--red)}
+[hidden]{display:none!important}
