@@ -363,3 +363,7 @@ body:not(.is-loading) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
 .btn--light{--bg:#fff;color:var(--red-l)}
 .btn--light::before{background:var(--ink)}
 .btn--light:hover{color:#fff;border-color:var(--ink)}
+
+/* how it works: kicker above steps, single column */
+.how__inner{grid-template-columns:1fr;max-width:900px;gap:24px}
+.how__head .kicker{margin:0}
