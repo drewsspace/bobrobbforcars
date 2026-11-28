@@ -400,3 +400,4 @@ body:not(.is-loading) .loader{clip-path:inset(0 0 100% 0);pointer-events:none}
   .steps .step{padding:28px 24px}
   .steps .step__n{font-size:44px;margin-bottom:14px}
 }
+.steps .step__n{font-size:clamp(34px,3vw,44px);letter-spacing:-.02em}
